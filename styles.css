@@ -362,3 +362,175 @@ body.cloudboard-hide-assets .workspace-leaf-content[data-type="file-explorer"]
 .is-mobile .pinterest-board-view {
   padding: 20px 12px 36px;
 }
+
+/* Embedded boards inside Markdown notes (Live Preview and Reading View). */
+.internal-embed.cloudboard-embed {
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.cloudboard-embed [hidden] {
+  display: none;
+}
+
+.cloudboard-embed-root {
+  width: 100%;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 14px;
+  background: var(--background-primary);
+  overflow: hidden;
+}
+
+.cloudboard-embed-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+}
+
+.cm-embed-block .cloudboard-embed-header {
+  padding-right: 40px;
+}
+
+button.cloudboard-embed-title,
+.cloudboard-embed-title.is-static {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+  color: var(--text-normal);
+  font-weight: 600;
+  font-size: var(--font-ui-small);
+}
+
+button.cloudboard-embed-title {
+  height: auto;
+  padding: 2px 6px;
+  margin: -2px -6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.cloudboard-embed-title:hover,
+button.cloudboard-embed-title:focus-visible {
+  background: var(--background-modifier-hover);
+}
+
+.cloudboard-embed-title-icon {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  color: var(--text-muted);
+}
+
+.cloudboard-embed-title-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.cloudboard-embed-title-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+button.cloudboard-embed-open {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  box-shadow: none;
+  cursor: pointer;
+}
+
+button.cloudboard-embed-open:hover,
+button.cloudboard-embed-open:focus-visible {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.cloudboard-embed-open svg {
+  width: 15px;
+  height: 15px;
+}
+
+.cloudboard-embed-body {
+  padding: 12px;
+  max-height: var(--cloudboard-embed-max-height, 600px);
+  overflow-y: auto;
+}
+
+.cloudboard-embed-body .pinterest-board-scroll {
+  padding-bottom: 0;
+}
+
+.cloudboard-embed-grid {
+  gap: 10px;
+  min-width: 0;
+  max-width: none;
+}
+
+.cloudboard-embed-grid .pinterest-board-column {
+  gap: 10px;
+}
+
+.cloudboard-embed-card {
+  border-radius: 12px;
+}
+
+.cloudboard-embed-card .pinterest-board-card-footer {
+  padding: 7px 9px;
+}
+
+.cloudboard-embed-card .pinterest-board-card-title {
+  font-size: var(--font-ui-smaller, 0.8em);
+  line-height: 1.35;
+}
+
+.cloudboard-embed-card .pinterest-board-image-error {
+  padding: 24px 10px;
+  font-size: var(--font-ui-smaller, 0.8em);
+}
+
+.cloudboard-embed-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.cloudboard-embed-empty p {
+  margin: 0;
+  font-size: var(--font-ui-small);
+}
+
+.is-mobile .cloudboard-embed-body {
+  padding: 10px;
+  max-height: var(--cloudboard-embed-max-height, 460px);
+}
+
+.is-mobile .cloudboard-embed-grid,
+.is-mobile .cloudboard-embed-grid .pinterest-board-column {
+  gap: 8px;
+}
