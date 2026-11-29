@@ -24,6 +24,7 @@ I’ve added some settings to the plugin menu that let you personalize your Clou
 ## 💻 You might also like some other plugins I've made:
 - **[TidyTasks](obsidian://show-plugin?id=tidytasks)** - Automatically move completed tasks to the bottom of each Markdown task list, keeping subtasks attached and surrounding text in place.
 - **[Notemoji](obsidian://show-plugin?id=notemoji)** - Assign emoji icons to notes and folders in the file explorer to make your vault feel a little cozier.
+- **[Mediahide](obsidian://show-plugin?id=mediahide)** - Automatically hide photos and other media in the file explorer, toggleable anytime.
 
 Thank you for using my plugins and supporting my work! My plugins are designed to work across Windows, macOS, Android, and iOS.
 
