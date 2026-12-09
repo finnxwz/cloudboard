@@ -5,6 +5,7 @@ import {
   type BoardCard, type BoardData,
 } from './board-data';
 import { ImageBoardView, type BoardViewOptions } from './board-view';
+import { registerBoardEmbeds } from './board-embed';
 import { IMAGE_EXTENSIONS, validateUpload } from './image-files';
 import { markdownImageUrl, resolveImageLink } from './image-links';
 import { parseCanvas } from './canvas';
@@ -14,7 +15,7 @@ import { addLocalizedCommand, addLocalizedRibbon } from './i18n-ui';
 function message(error: unknown): string { return error instanceof Error ? error.message : String(error); }
 export const ASSET_FOLDER = 'Cloudboard assets';
 
-export function registerBoards(plugin: Plugin, getOptions: () => BoardViewOptions): void {
+export function registerBoards(plugin: Plugin, getOptions: () => BoardViewOptions): () => void {
   const controller = new BoardController(plugin.app);
   plugin.registerView(BOARD_VIEW_TYPE, leaf => new ImageBoardView(leaf, {
     add: (file, column) => controller.add(file, column),
@@ -24,6 +25,7 @@ export function registerBoards(plugin: Plugin, getOptions: () => BoardViewOption
     columns: (file, columns) => controller.update(file, board => updateBoardColumns(board, columns)),
   }, getOptions));
   plugin.registerExtensions([...BOARD_EXTENSIONS], BOARD_VIEW_TYPE);
+  const refreshEmbeds = registerBoardEmbeds(plugin, getOptions);
   plugin.register(() => controller.dispose());
   const create = (): void => {
     const folder = plugin.app.workspace.getActiveFile()?.parent?.path ?? '';
@@ -73,6 +75,7 @@ export function registerBoards(plugin: Plugin, getOptions: () => BoardViewOption
   plugin.registerEvent(plugin.app.vault.on('rename', (file, oldPath) => {
     void controller.renamePaths(oldPath, file.path);
   }));
+  return refreshEmbeds;
 }
 
 export class BoardController {

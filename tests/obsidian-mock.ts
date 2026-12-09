@@ -8,6 +8,41 @@ export class TFile {
   extension = '';
 }
 
+export class Component {
+  private loaded = false;
+  private cleanups: Array<() => void> = [];
+  load(): void {
+    if (this.loaded) return;
+    this.loaded = true;
+    this.onload();
+  }
+  onload(): void {}
+  unload(): void {
+    if (!this.loaded) return;
+    this.loaded = false;
+    this.onunload();
+    for (const cleanup of this.cleanups.splice(0)) cleanup();
+  }
+  onunload(): void {}
+  register(cb: () => void): void { this.cleanups.push(cb); }
+  registerEvent(event: unknown): unknown {
+    if (typeof event === 'function') this.cleanups.push(event as () => void);
+    return event;
+  }
+}
+
+export class MarkdownRenderChild extends Component {
+  constructor(public containerEl: HTMLElement) { super(); }
+}
+
+export class Keymap {
+  static isModEvent(evt?: MouseEvent | KeyboardEvent | null): 'tab' | boolean {
+    if (!evt) return false;
+    if ('button' in evt && evt.button === 1) return 'tab';
+    return evt.ctrlKey || evt.metaKey ? 'tab' : false;
+  }
+}
+
 export class FileView {
   app: unknown;
   file: TFile | null = null;

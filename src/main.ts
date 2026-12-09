@@ -11,6 +11,7 @@ export default class CloudboardPlugin extends Plugin {
   settings: Settings = { ...DEFAULT_SETTINGS };
   private saveQueue: Promise<void> = Promise.resolve();
   private assetFolderObserver: MutationObserver | null = null;
+  private refreshEmbeds: () => void = () => {};
 
   async onload(): Promise<void> {
     const saved = await this.loadData() as { settings?: Partial<Settings> } | null;
@@ -33,11 +34,12 @@ export default class CloudboardPlugin extends Plugin {
     this.assetFolderObserver.observe(document.body, {
       childList: true, subtree: true, attributes: true, attributeFilter: ['data-path'],
     });
-    registerBoards(this, () => this.settings);
+    this.refreshEmbeds = registerBoards(this, () => this.settings);
     this.addSettingTab(new CloudboardSettingsTab(this.app, this));
   }
 
   onunload(): void {
+    this.refreshEmbeds = () => {};
     this.assetFolderObserver?.disconnect();
     this.assetFolderObserver = null;
     document.body.classList.remove('cloudboard-hide-assets');
@@ -74,6 +76,7 @@ export default class CloudboardPlugin extends Plugin {
     for (const leaf of this.app.workspace.getLeavesOfType(BOARD_VIEW_TYPE)) {
       if (leaf.view instanceof ImageBoardView) leaf.view.applySettings();
     }
+    this.refreshEmbeds();
   }
 }
 

@@ -26,6 +26,15 @@ export interface BoardViewOptions {
 
 interface DropTarget { column: number; beforeId: string | null }
 
+export function resolveCardImageSrc(app: App, card: BoardCard): { src?: string; errorText?: string } {
+  if (card.kind === 'local') {
+    const file = app.vault.getAbstractFileByPath(card.file!);
+    if (file instanceof TFile) return { src: app.vault.getResourcePath(file) };
+    return { errorText: t('imageMissing') };
+  }
+  return { src: imageUrl(card.url!) };
+}
+
 export class ImageBoardView extends FileView {
   private revision = 0;
   private board: BoardData | null = null;
@@ -230,12 +239,8 @@ export class ImageBoardView extends FileView {
     image.draggable = false;
     const error = media.createSpan({ cls: 'pinterest-board-image-error', text: t('imageUnavailable') });
     error.hidden = true;
-    let src: string | undefined;
-    if (card.kind === 'local') {
-      const file = this.app.vault.getAbstractFileByPath(card.file!);
-      if (file instanceof TFile) src = this.app.vault.getResourcePath(file);
-      else error.setText(t('imageMissing'));
-    } else src = imageUrl(card.url!);
+    const { src, errorText } = resolveCardImageSrc(this.app, card);
+    if (errorText) error.setText(errorText);
     image.addEventListener('error', () => { image.hidden = true; error.hidden = false; });
     if (src) {
       image.src = src;
@@ -414,7 +419,7 @@ export class EditCaptionModal extends Modal {
   onClose(): void { this.contentEl.empty(); }
 }
 
-class BoardImagePreview extends Modal {
+export class BoardImagePreview extends Modal {
   constructor(app: App, private src: string, private title: string) { super(app); }
   onOpen(): void {
     this.setTitle(this.title || t('image'));
